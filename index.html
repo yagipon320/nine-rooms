@@ -8,9 +8,9 @@
 <title>NINE ROOMS</title>
 <script>try{const t=localStorage.getItem("nr-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <style>
-:root { --bg:#fff; --ink:#37352f; --ink2:#5f5e5a; --line:#dcdbd8; --thick:#37352f; --soft:#f4f4f2; --blue:#1f6fc2; --btn:#2383e2; --onbtn:#fff; --sel:#a9d0f7; --same:#d9eafb; --peer:#f3f3f1; --diag:#fbeecb; --hint:#ffdf80; --red:#c4322c; --redbg:#fbe0de }
-:root[data-theme="dark"] { --bg:#191919; --ink:#ecebe8; --ink2:#a9a8a4; --line:#3d3d3b; --thick:#b9b8b4; --soft:#262625; --blue:#7db8f5; --btn:#2b7fd4; --sel:#24598f; --same:#22405f; --peer:#242423; --diag:#3d3520; --hint:#75591a; --red:#ff8a84; --redbg:#4c2523; color-scheme:dark }
-@media (prefers-color-scheme:dark) { :root:not([data-theme]) { --bg:#191919; --ink:#ecebe8; --ink2:#a9a8a4; --line:#3d3d3b; --thick:#b9b8b4; --soft:#262625; --blue:#7db8f5; --btn:#2b7fd4; --sel:#24598f; --same:#22405f; --peer:#242423; --diag:#3d3520; --hint:#75591a; --red:#ff8a84; --redbg:#4c2523; color-scheme:dark } }
+:root { --bg:#fff; --ink:#37352f; --ink2:#5f5e5a; --line:#dcdbd8; --thick:#37352f; --grid:#b5b2ac; --soft:#f4f4f2; --blue:#1f6fc2; --btn:#2383e2; --onbtn:#fff; --sel:#a9d0f7; --same:#d9eafb; --peer:#f3f3f1; --diag:#fbeecb; --hint:#ffdf80; --red:#c4322c; --redbg:#fbe0de }
+:root[data-theme="dark"] { --bg:#191919; --ink:#ecebe8; --ink2:#a9a8a4; --line:#3d3d3b; --thick:#b9b8b4; --grid:#5c5b58; --soft:#262625; --blue:#7db8f5; --btn:#2b7fd4; --sel:#24598f; --same:#22405f; --peer:#242423; --diag:#3d3520; --hint:#75591a; --red:#ff8a84; --redbg:#4c2523; color-scheme:dark }
+@media (prefers-color-scheme:dark) { :root:not([data-theme]) { --bg:#191919; --ink:#ecebe8; --ink2:#a9a8a4; --line:#3d3d3b; --thick:#b9b8b4; --grid:#5c5b58; --soft:#262625; --blue:#7db8f5; --btn:#2b7fd4; --sel:#24598f; --same:#22405f; --peer:#242423; --diag:#3d3520; --hint:#75591a; --red:#ff8a84; --redbg:#4c2523; color-scheme:dark } }
 * { box-sizing:border-box } [hidden] { display:none!important }
 html,body { margin:0; height:100% }
 body { background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif; font-size:16px; line-height:1.5; -webkit-tap-highlight-color:transparent }
@@ -21,7 +21,7 @@ button { font:inherit; color:inherit; cursor:pointer; background:none; border:1p
 .top { display:flex; align-items:center; gap:12px }
 .top svg { width:44px; height:44px; flex:none }
 h1 { margin:0; font:800 25px/1.1 "Avenir Next","Roboto",system-ui,sans-serif; letter-spacing:.02em } h1 small { display:block; font-size:14px; font-weight:400; color:var(--ink2); margin-top:4px; letter-spacing:0 }
-.theme { margin-left:auto; width:48px; height:48px; border:0; font-size:22px }
+.help { margin-left:auto; min-height:46px; padding:0 10px; font-size:15px; white-space:nowrap; flex:none } .theme { flex:none; width:48px; height:48px; border:0; font-size:22px }
 h2 { font-size:18px; margin:0 0 10px }
 .primary { background:var(--btn); color:var(--onbtn); border-color:var(--btn); font-weight:700; font-size:19px; min-height:58px; width:100%; padding:8px 14px }
 .primary small,.wide small { display:block; font-size:14px; font-weight:400 }
@@ -37,7 +37,7 @@ table { width:100%; border-collapse:collapse; font-size:15px } th { font-weight:
 #game { gap:10px }
 .bar { display:flex; align-items:center; gap:10px } .bar button { min-height:46px; padding:0 14px; font-size:16px } .bar div { font-weight:700; font-size:17px } .bar small { display:block; font-weight:400; font-size:14px; color:var(--ink2) } .bar .theme { padding:0 }
 .board { position:relative; width:100%; max-width:min(100%,calc(100vh - 368px)); max-width:min(100%,calc(100dvh - 368px)); min-width:min(280px,100%); margin:0 auto; aspect-ratio:1; display:grid; grid-template-columns:repeat(9,1fr); grid-template-rows:repeat(9,1fr); border:2px solid var(--thick); container-type:inline-size; user-select:none; -webkit-user-select:none }
-.cell { border:0; border-radius:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:0; display:grid; place-items:center; min-width:0; min-height:0; overflow:hidden; font-size:24px; font-size:7.2cqw; line-height:1; font-weight:700; font-variant-numeric:tabular-nums }
+.cell { border:0; border-radius:0; border-right:1px solid var(--grid); border-bottom:1px solid var(--grid); padding:0; display:grid; place-items:center; min-width:0; min-height:0; overflow:hidden; font-size:24px; font-size:7.2cqw; line-height:1; font-weight:700; font-variant-numeric:tabular-nums }
 .cell.r { border-right:2px solid var(--thick) } .cell.b { border-bottom:2px solid var(--thick) } .cell.e { border-right:0 } .cell.f { border-bottom:0 }
 .cell.peer { background:var(--peer) } .cell.dg { background:var(--diag) } .cell.same { background:var(--same) } .cell.sel { background:var(--sel) }
 .cell.mine { color:var(--blue); font-weight:500 } .cell.bad { color:var(--red); background:var(--redbg); text-decoration:underline } .cell.sel.bad { background:var(--sel) } .cell.unit { background:var(--same) } .cell.hint { background:var(--hint) }
@@ -50,21 +50,28 @@ table { width:100%; border-collapse:collapse; font-size:15px } th { font-weight:
 .pad { display:grid; grid-template-columns:repeat(5,1fr); gap:8px } .pad button { min-height:58px; padding:0; font-size:27px; font-weight:700; line-height:1.1; color:var(--blue); background:var(--soft) } .pad .zero { opacity:.4 } .pad #erase { font-size:17px; color:var(--ink); background:none } .pad small { display:block; font-size:12px; font-weight:400; color:var(--ink2) }
 button:disabled { opacity:.35; cursor:default }
 .done { text-align:center; display:grid; gap:10px; padding-top:4px } .done b { font-size:26px }
+.veil { position:fixed; inset:0; z-index:10; background:rgba(25,25,25,.5); display:grid; place-items:center; padding:12px }
+.card { background:var(--bg); border-radius:8px; padding:20px 16px; width:100%; max-width:400px; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow-y:auto; display:grid; gap:12px } .card h2 { text-align:center; font-size:22px; margin:0 } .card p { margin:0; font-size:15px; line-height:1.45 }
+.how { display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:center } .how svg { width:92px; height:92px; display:block } .how b { display:block; font-size:16px } .how .now { color:var(--blue) }
+.card h3 { margin:6px 0 -4px; font-size:17px } dl { margin:0; display:grid; grid-template-columns:6em 1fr; gap:8px 10px; font-size:15px; line-height:1.45 } dt { font-weight:700 } dd { margin:0 } .stick { position:sticky; bottom:-20px; margin:0 -16px -20px; padding:10px 16px 16px; background:var(--bg) }
+@media (max-width:380px) { h1 { font-size:18px; white-space:nowrap } .help { font-size:14px; padding:0 8px } .top { gap:8px } .top svg { width:36px; height:36px } .theme { width:40px } .bar { gap:6px } .bar button { padding:0 10px } }
+@media (max-width:330px) { #home .top svg { display:none } #home .help { padding:0 5px } h1 { font-size:16px } h1 small { font-size:12px } }
 </style></head><body>
 <main class="page" id="home">
-  <div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><path d="M2 2h13v13H2zM17.5 2h13v13h-13zM2 17.5h13v13H2zM17.5 17.5h13v13h-13zM33 17.5h13v13H33zM2 33h13v13H2zM17.5 33h13v13h-13zM33 33h13v13H33z"/></g><path fill="#2383e2" d="M33 2h13v13H33z"/></svg><h1>NINE ROOMS<small>3種類のナンプレ</small></h1><button class="theme" data-theme-btn></button></div>
+  <div class="top"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><path d="M2 2h13v13H2zM17.5 2h13v13h-13zM2 17.5h13v13H2zM17.5 17.5h13v13h-13zM33 17.5h13v13H33zM2 33h13v13H2zM17.5 33h13v13h-13zM33 33h13v13H33z"/></g><path fill="#2383e2" d="M33 2h13v13H33z"/></svg><h1>NINE ROOMS<small>3種類のナンプレ</small></h1><button class="help" data-help>あそびかた</button><button class="theme" data-theme-btn></button></div>
   <section class="stack"><button class="primary" id="daily"></button><button class="wide" id="past"></button><button class="wide" id="resume"></button></section>
   <section><h2>新しい問題</h2><div class="seg k" id="kinds" role="group" aria-label="種類"></div><p class="about" id="about"></p><div class="seg l" id="levels" role="group" aria-label="難しさ"></div><button class="wide" id="start"></button></section>
   <section><h2>クリアした数</h2><table id="rec"></table></section>
   <label class="check"><input type="checkbox" id="mark">まちがえた数字を赤くする</label>
 </main>
 <main class="page" id="game" hidden>
-  <div class="bar"><button id="back">もどる</button><div id="title"></div><button class="theme" data-theme-btn></button></div>
+  <div class="bar"><button id="back">もどる</button><div id="title"></div><button class="help" data-help>あそびかた</button><button class="theme" data-theme-btn></button></div>
   <div class="board" id="board"></div>
   <div class="msg" id="msg" role="status"></div>
   <div id="play" class="stack"><div class="tools"><button id="undo">1手戻す</button><button id="memo" aria-pressed="false">メモ</button><button id="hint">ヒント</button></div><div class="pad" id="pad"></div></div>
   <div id="done" class="done" hidden><b>できました</b><span id="doneText"></span><button class="primary" id="next">次の問題へ</button><button class="wide" id="toHome">最初の画面へ</button></div>
 </main>
+<div id="ov"></div>
 <script src="engine.js"></script><script src="bank.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -103,8 +110,8 @@ function begin(where, kind, level, seed, day) {
   slot = where; G = { kind, level, day, given: p.given, sol: p.sol, signs: p.signs, v: p.given.slice(), m: Array(81).fill(0), hints: 0, done: false };
   store.set(slot, G); open();
 }
-function open() { leaving = false; sel = null; memo = false; hint = null; undo = []; if ($("game").hidden) history.pushState({ game: 1 }, ""); $("home").hidden = true; $("game").hidden = false; scrollTo(0, 0); say(G.done ? "" : KINDS[G.kind].about); draw(); }
-function home() { leaving = false; G = null; armed = false; $("game").hidden = true; $("home").hidden = false; scrollTo(0, 0); drawHome(); }
+function open() { leaving = false; sel = null; memo = false; hint = null; undo = []; if ($("game").hidden) history.pushState({ game: 1 }, ""); $("home").hidden = true; $("game").hidden = false; scrollTo(0, 0); say(G.done ? "" : KINDS[G.kind].about); draw(); const seen = store.get("seen", {}); if (!seen[G.kind]) { seen[G.kind] = 1; store.set("seen", seen); howto(G.kind); } }
+function home() { leaving = false; $("ov").innerHTML = ""; G = null; armed = false; $("game").hidden = true; $("home").hidden = false; scrollTo(0, 0); drawHome(); }
 let leaving = false; // 「もどる」の2度押しで、アプリの外まで戻らないようにする
 const goHome = () => { if (leaving) return; if (history.state && history.state.game) { leaving = true; history.back(); } else home(); };
 addEventListener("popstate", () => { if (!$("game").hidden) home(); });
@@ -195,6 +202,23 @@ $("hint").onclick = () => {
 $("next").onclick = () => begin("free", G.kind, G.level, newSeed());
 $("back").onclick = $("toHome").onclick = goHome;
 addEventListener("keydown", e => { if (!G || G.done) return; if (e.key >= "1" && e.key <= "9") enter(+e.key); else if (e.key === "Backspace") erase(); else if (sel != null && /^Arrow/.test(e.key)) { const d = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: sel % 9 ? -1 : 0, ArrowRight: sel % 9 < 8 ? 1 : 0 }[e.key]; if (sel + d >= 0 && sel + d < 81) { sel += d; draw(); $("board").children[sel].focus(); e.preventDefault(); } } });
+// あそびかた。種類ごとに、はじめて開いたときは自動で出す
+function howto(kind) {
+  const line = '<path d="M30 0V90M60 0V90M0 30H90M0 60H90" stroke="var(--ink)" stroke-width="1.6"/><rect x="1" y="1" width="88" height="88" stroke="var(--ink)" stroke-width="2" fill="none"/>';
+  const t = (x, y, v, c = "var(--ink)") => `<text x="${x}" y="${y}" fill="${c}" font-size="22" font-weight="700" text-anchor="middle" font-family="sans-serif">${v}</text>`;
+  const pic = {
+    plain: `<rect x="30" y="30" width="30" height="30" fill="var(--sel)"/>${line}${[8, 3, 6, 1, 0, 9, 4, 7, 2].map((v, i) => t(i % 3 * 30 + 15, Math.floor(i / 3) * 30 + 23, v || 5, v ? undefined : "var(--blue)")).join("")}`,
+    diag: `${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<rect x="${i * 10}" y="${i * 10}" width="10" height="10" fill="var(--hint)"/><rect x="${80 - i * 10}" y="${i * 10}" width="10" height="10" fill="var(--hint)"/>`).join("")}<path d="M10 0V90M20 0V90M40 0V90M50 0V90M70 0V90M80 0V90M0 10H90M0 20H90M0 40H90M0 50H90M0 70H90M0 80H90" stroke="var(--line)"/>${line}`,
+    sign: `<path d="M45 20V70" stroke="var(--line)"/><rect x="1" y="20" width="88" height="50" stroke="var(--ink)" stroke-width="2" fill="none"/>${t(20, 53, 3)}${t(70, 53, 7)}<path d="M50 37L40 45L50 53" stroke="var(--ink)" stroke-width="2.6" fill="none"/>`,
+  };
+  const text = { plain: "たて1列 よこ1列 太い枠の中に 1から9が1つずつ入ります 絵の枠は 5だけがないので 青いマスは5です", diag: "基本のきまりに加えて 色のついた ななめ2本にも 1から9が1つずつ入ります", sign: "基本のきまりに加えて 記号の開いた側が大きい数字です 絵は 3より7が大きい という意味です" };
+  $("ov").innerHTML = `<div class="veil"><div class="card" role="dialog" aria-modal="true"><h2>あそびかた</h2><h3>パズルのきまり</h3><p>空いたマスに 1から9の数字を入れて 全部うめたらクリアです</p>
+    ${Object.keys(KINDS).map(k => `<div class="how"><svg viewBox="0 0 90 90" aria-hidden="true">${pic[k]}</svg><p><b class="${k === kind ? "now" : ""}">${KINDS[k].name}${k === kind ? " いまの問題" : ""}</b>${text[k]}</p></div>`).join("")}
+    <h3>ボタンの使いかた</h3><dl><dt>数字を入れる</dt><dd>マスを押して 下の数字を押します 数字の下は のこりの個数です</dd><dt>なおす</dt><dd>マスを押して 別の数字を押すと入れかわります 「消す」で空きます</dd><dt>メモ</dt><dd>押すと「メモ中」になり 候補の数字を小さく書けます もう一度押すと戻ります</dd><dt>1手戻す</dt><dd>ひとつ前に戻します</dd><dt>ヒント</dt><dd>次に決まるマスが光ります もう一度押すと数字が入ります</dd><dt>とちゅうで<br>やめる</dt><dd>そのまま閉じて大丈夫です 次は「つづきから」で始められます</dd></dl>
+    <div class="stick"><button class="primary" id="closeHow">閉じる</button></div></div></div>`;
+  $("closeHow").onclick = () => { $("ov").innerHTML = ""; };
+}
+document.querySelectorAll("[data-help]").forEach(b => b.onclick = () => howto(G && G.kind));
 // 表示の切り替え：自動 → 明るい → 暗い
 const themes = ["", "light", "dark"], icons = { "": "🌗", light: "☀️", dark: "🌙" }, names = { "": "自動", light: "明るい", dark: "暗い" };
 function theme(next) { const el = document.documentElement; let t = el.dataset.theme || ""; if (next) { t = themes[(themes.indexOf(t) + 1) % 3]; if (t) el.dataset.theme = t; else delete el.dataset.theme; try { t ? localStorage.setItem("nr-theme", t) : localStorage.removeItem("nr-theme"); } catch {} }
